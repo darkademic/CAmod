@@ -1124,6 +1124,7 @@ Player:
 			flakarmor.upgrade: 1
 			carapace.upgrade: 1
 			advart.upgrade: 1
+			blink.upgrade: 1
 			hyper.upgrade: 1
 			shrw.upgrade: 1
 			bshw.upgrade: 1
@@ -1399,6 +1400,7 @@ Player:
 			flakarmor.upgrade: 1
 			carapace.upgrade: 1
 			advart.upgrade: 1
+			blink.upgrade: 1
 			hyper.upgrade: 1
 			shrw.upgrade: 1
 			bshw.upgrade: 1
@@ -1673,6 +1675,7 @@ Player:
 			flakarmor.upgrade: 1
 			carapace.upgrade: 1
 			advart.upgrade: 1
+			blink.upgrade: 1
 			hyper.upgrade: 1
 			shrw.upgrade: 1
 			bshw.upgrade: 1
@@ -1947,6 +1950,7 @@ Player:
 			flakarmor.upgrade: 1
 			carapace.upgrade: 1
 			advart.upgrade: 1
+			blink.upgrade: 1
 			hyper.upgrade: 1
 			shrw.upgrade: 1
 			bshw.upgrade: 1
@@ -2185,6 +2189,7 @@ Player:
 			flakarmor.upgrade: 1
 			carapace.upgrade: 1
 			advart.upgrade: 1
+			blink.upgrade: 1
 			hyper.upgrade: 1
 			shrw.upgrade: 1
 			bshw.upgrade: 1

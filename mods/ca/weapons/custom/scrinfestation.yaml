@@ -91,6 +91,7 @@ GunWalkerZap:
 CorrupterSpew:
 	Projectile: Bullet
 		Blockable: true
+		Speed: 110
 	Warhead@1Dam: SpreadDamage
 		Versus:
 			None: 450

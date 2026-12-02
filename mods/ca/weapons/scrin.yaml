@@ -625,9 +625,9 @@ CorrupterSpew:
 	ReloadDelay: 100
 	Burst: 30
 	BurstDelays: 3
-	Range: 7c0
+	Range: 7c512
 	Projectile: Bullet
-		Speed: 110
+		Speed: 160
 		TrailImage: tibspew1
 		Image: tibspew2
 		LaunchAngle: 62
@@ -645,7 +645,7 @@ CorrupterSpew:
 			Wood: 125
 			Light: 90
 			Heavy: 30
-			Concrete: 30
+			Concrete: 75
 			Brick: 5
 	Warhead@2Smu: LeaveSmudge
 		SmudgeType: Scorch-NoFlame
@@ -677,6 +677,7 @@ CorrupterSpewCharged:
 			Concrete: 0
 			Light: 0
 			Heavy: 0
+			Brick: 0
 	Warhead@1Dam: SpreadDamage
 		DamageTypes: Prone50Percent, TriggerProne, RadiationDeath
 
@@ -684,15 +685,31 @@ CorrupterExplode:
 	Inherits: UnitExplodeIraqTank
 	Warhead@1Dam_impact: SpreadDamage
 		Damage: 1000
+		ValidRelationships: Enemy, Neutral
 	Warhead@4Dam_areanuke1: SpreadDamage
 		Damage: 500
+		ValidRelationships: Enemy, Neutral
+	Warhead@HealImpact: SpreadDamage
+		Spread: 1c0
+		Falloff: 368, 135, 50, 18, 0
+		Damage: -1000
+		ValidTargets: Scrin
+		ValidRelationships: Ally
+	Warhead@HealArea: SpreadDamage
+		Spread: 1c0
+		Falloff: 600, 400, 250, 150, 0
+		Damage: -500
+		Delay: 5
+		ValidTargets: Scrin
+		ValidRelationships: Ally
 	Warhead@3Eff_impact: CreateEffect
 		Explosions: med_chem
 		ExplosionPalette: tdeffect
 		ImpactSounds: vtoxcona.aud, vtoxconb.aud, vtoxconc.aud
 	-Warhead@6Eff_areanuke1:
+	-Warhead@18Radio:
 	Warhead@Shrap: FireShrapnel
-		Weapon: ChemDebris
+		Weapon: CorrupterExplodeDebris
 		Amount: 5
 		AimChance: 0
 		ValidTargets: Ground, Water, Infantry, Vehicle
@@ -1961,7 +1978,7 @@ LeecherBeam:
 			Light: 50
 			Wood: 60
 			Heavy: 15
-			Concrete: 15
+			Concrete: 35
 			Brick: 5
 	Warhead@DRAIN: GrantExternalConditionCA
 		Range: 1c512

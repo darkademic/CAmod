@@ -255,7 +255,7 @@ BigFlamerTD:
 		Versus:
 			Wood: 105
 			Light: 85
-			Concrete: 45
+			Concrete: 75
 
 FlamerTDBATF:
 	Inherits: BigFlamerTD
@@ -3296,6 +3296,18 @@ ChemDebrisSmall:
 	-Warhead@5Radio:
 	Warhead@1Dam: SpreadDamage
 		Spread: 10
+
+CorrupterExplodeDebris:
+	Inherits: ChemDebris
+	Warhead@1Dam: SpreadDamage
+		ValidRelationships: Enemy, Neutral
+	Warhead@Heal: SpreadDamage
+		Spread: 200
+		Falloff: 100, 100, 0
+		Damage: -1000
+		ValidTargets: Scrin
+		ValidRelationships: Ally
+	-Warhead@5Radio:
 
 AirDummyAim:
 	Range: 7c0

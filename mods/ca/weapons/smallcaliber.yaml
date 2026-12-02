@@ -600,18 +600,11 @@ MGattG:
 		Spread: 128
 		Damage: 300
 		Versus:
-			None: 160
+			None: 260
 			Wood: 35
 			Concrete: 35
 			Light: 155
 			Heavy: 35
-	Warhead@PercDam: HealthPercentageDamage
-		Spread: 42
-		Damage: 6
-		Versus:
-			Light: 1
-		DamageTypes: Prone50Percent, TriggerProne, BulletDeath
-		ValidTargets: Infantry
 	Warhead@2Eff: CreateEffect
 		Explosions: piff, piff2
 		Inaccuracy: 171

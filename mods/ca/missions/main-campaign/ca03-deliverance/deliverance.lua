@@ -96,8 +96,8 @@ Squads = {
 					Vehicles = { "3tnk", "btr.ai", "3tnk" }
 				}
 			},
-			vhard = AdjustCompositionsForDifficulty(UnitCompositions.Soviet),
-			brutal = AdjustCompositionsForDifficulty(UnitCompositions.Soviet)
+			vhard = AdjustCompositionsForDifficulty(UnitCompositions.Soviet, "hard"),
+			brutal = AdjustCompositionsForDifficulty(UnitCompositions.Soviet, "hard")
 		},
 		AttackPaths = SovietNorthernAttackPaths
 	},

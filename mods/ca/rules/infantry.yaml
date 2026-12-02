@@ -4658,6 +4658,7 @@ MORT.Chem:
 CSCR:
 	Inherits: ^Cyborg
 	Inherits@ScrinUnitPalette: ^ScrinUnitPalette
+	Inherits@ScrinGroundTargetable: ^ScrinGroundTargetable
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@InfiltratorStolenTech: ^InfiltratorStolenTech
 	Buildable:

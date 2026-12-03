@@ -2199,9 +2199,11 @@ LCHR.Orb:
 	Immobile:
 		OccupiesSpace: true
 	PeriodicExplosion@init:
-		Weapon: LeecherOrbHealInit
+		Weapon: LeecherOrbInit
 	PeriodicExplosion@hot:
-		Weapon: LeecherOrbHeal
+		Weapon: LeecherOrb
+	ConvertsDamageToHealth:
+		DamagePercentConverted: 200
 	KillsSelf:
 		Delay: 0
 		RequiresCondition: resurrect

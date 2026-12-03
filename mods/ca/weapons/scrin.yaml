@@ -1991,13 +1991,13 @@ LeecherBeam:
 		Image: leechhitlg
 		Inaccuracy: 256
 
-LeecherOrbHeal:
-	ReloadDelay: 25
+LeecherOrb:
+	ReloadDelay: 5
 	Range: 1c0
 	Projectile: InstantHit
 	Warhead@1Dam: SpreadDamage
 		Spread: 1c768
-		Damage: -1650
+		Damage: -330
 		Falloff: 100, 100, 0
 		ValidTargets: Healable, Repairable
 		Versus:
@@ -2005,11 +2005,47 @@ LeecherOrbHeal:
 			Light: 75
 			Heavy: 100
 		ValidRelationships: Ally
+	Warhead@zaps: FireShrapnel
+		Weapon: CoalescenceZap
+		Amount: 1
+		AimChance: 100
+		AllowDirectHit: true
+		ThrowWithoutTarget: false
+		AimTargetStances: Enemy, Neutral
 
-LeecherOrbHealInit:
-	Inherits: LeecherOrbHeal
+LeecherOrbInit:
+	Inherits: LeecherOrb
 	ReloadDelay: 1500
 	Warhead@1Dam: SpreadDamage
+		Damage: -3300
+
+CoalescenceZap:
+	Inherits: LeecherBeam
+	Range: 3c512
+	ValidTargets: Infantry, Vehicle, Structure, Ship
+	Burst: 7
+	Projectile: PlasmaBeam
+		Duration: 6
+		Inaccuracy: 0
+		Colors: ee000006
+	Warhead@1Dam: SpreadDamage
+		Spread: 160
+		Damage: 150
+		Versus:
+			None: 100
+			Light: 100
+			Wood: 50
+			Heavy: 100
+			Concrete: 50
+		DamageTypes: TriggerProne, AtomizedDeath
+	Warhead@3Eff: CreateEffect
+		Image: leechhit
+		Inaccuracy: 128
+	Warhead@SLOW: GrantExternalConditionCA
+		Range: 0c768
+		Duration: 30
+		Condition: slowed
+		ValidTargets: Vehicle, Cyborg
 
 GreaterCoalescenceSpawner:
 	ReloadDelay: 999
@@ -2042,32 +2078,8 @@ GreaterCoalescence:
 		AimTargetStances: Enemy, Neutral
 
 GreaterCoalescenceZap:
-	Inherits: LeecherBeam
+	Inherits: CoalescenceZap
 	Range: 4c512
-	ValidTargets: Infantry, Vehicle, Structure, Ship
-	Burst: 7
-	Projectile: PlasmaBeam
-		Duration: 6
-		Inaccuracy: 0
-		Colors: ee000006
-	Warhead@1Dam: SpreadDamage
-		Spread: 160
-		Damage: 150
-		Versus:
-			None: 100
-			Light: 100
-			Wood: 50
-			Heavy: 100
-			Concrete: 50
-		DamageTypes: TriggerProne, AtomizedDeath
-	Warhead@3Eff: CreateEffect
-		Image: leechhit
-		Inaccuracy: 128
-	Warhead@SLOW: GrantExternalConditionCA
-		Range: 0c768
-		Duration: 30
-		Condition: slowed
-		ValidTargets: Vehicle, Cyborg
 
 TiberiumCoalescence:
 	Inherits: GreaterCoalescence

@@ -645,7 +645,7 @@ CorrupterSpew:
 			Wood: 125
 			Light: 90
 			Heavy: 30
-			Concrete: 75
+			Concrete: 70
 			Brick: 5
 	Warhead@2Smu: LeaveSmudge
 		SmudgeType: Scorch-NoFlame

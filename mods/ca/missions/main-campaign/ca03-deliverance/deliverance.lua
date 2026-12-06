@@ -48,10 +48,10 @@ NavalDropPaths = {
 
 -- Other Variables
 
-HaloDropStart = AdjustDelayForDifficulty(DateTime.Minutes(15))
-HaloDropAttackValue = AdjustAttackValuesForDifficulty({ Min = 12, Max = 24, RampDuration = DateTime.Minutes(5) })
-NavalDropStart = AdjustDelayForDifficulty(DateTime.Minutes(17))
-NavalDropAttackValue = AdjustAttackValuesForDifficulty({ Min = 6, Max = 14, RampDuration = DateTime.Minutes(5) })
+HaloDropStart = AdjustDelayForDifficulty(DateTime.Minutes(17))
+HaloDropAttackValue = AdjustAttackValuesForDifficulty({ Min = 6, Max = 18, RampDuration = DateTime.Minutes(10) })
+NavalDropStart = AdjustDelayForDifficulty(DateTime.Minutes(19))
+NavalDropAttackValue = AdjustAttackValuesForDifficulty({ Min = 6, Max = 14, RampDuration = DateTime.Minutes(10) })
 
 HoldOutTime = {
 	easy = DateTime.Minutes(7),

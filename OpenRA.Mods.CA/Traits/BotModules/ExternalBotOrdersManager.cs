@@ -18,12 +18,11 @@ using OpenRA.Traits;
 
 namespace OpenRA.Mods.CA.Traits
 {
-	[Flags]
-	public enum TargetDistance
+	public enum ExternalBotOrderTargetDistance
 	{
-		Closest = 0,
-		Furthest = 1,
-		Random = 2
+		Closest,
+		Furthest,
+		Random
 	}
 
 	[Desc("Allows the player to issue the orders from actors with " + nameof(IssueOrderToBot) + ". etc")]
@@ -35,7 +34,8 @@ namespace OpenRA.Mods.CA.Traits
 	public class ExternalBotOrdersManager : ConditionalTrait<ExternalBotOrdersManagerInfo>, IBotTick
 	{
 		readonly Dictionary<Actor, (Order Order, int Chance)> directEntries = new();
-		readonly Dictionary<Actor, IssueOrderToBotInfo> issueOrderToBotEntries = new();
+		readonly Dictionary<IssueOrderToBot, Actor> issueOrderToBotEntries = new();
+		readonly List<Actor> randomCandidates = new();
 		readonly World world;
 		readonly Player player;
 
@@ -62,68 +62,75 @@ namespace OpenRA.Mods.CA.Traits
 
 		public bool IsNotHiddenUnit(Actor self, Actor a)
 		{
-			var hasModifier = false;
-			var visModifiers = a.TraitsImplementing<IVisibilityModifier>();
-			foreach (var v in visModifiers)
-			{
-				if (v.IsVisible(a, self.Owner))
-					return true;
-
-				hasModifier = true;
-			}
-
-			return !hasModifier;
+			return a.CanBeViewedByPlayer(self.Owner);
 		}
 
 		public void AddEntry(Actor issuer, Order order, int chance)
 		{
+			if (chance < 0 || chance > 100)
+				throw new ArgumentOutOfRangeException(nameof(chance), "Chance must be between 0 and 100.");
+
 			directEntries[issuer] = (order, chance);
 		}
 
-		public void AddEntryFromIssueOrderToBot(Actor issuer, IssueOrderToBotInfo info)
+		public void AddEntryFromIssueOrderToBot(Actor issuer, IssueOrderToBot trait)
 		{
-			issueOrderToBotEntries[issuer] = info;
+			issueOrderToBotEntries[trait] = issuer;
+		}
+
+		public void RemoveEntryFromIssueOrderToBot(IssueOrderToBot trait)
+		{
+			issueOrderToBotEntries.Remove(trait);
 		}
 
 		public Order PhraseEntryFromIssueOrderToBot(Actor issuer, IssueOrderToBotInfo info)
 		{
-			if (issuer.IsDead || !issuer.IsInWorld || issuer.Owner != player || world.LocalRandom.Next(100) > info.OrderChance)
+			if (issuer.IsDead || !issuer.IsInWorld || issuer.Owner != player || world.LocalRandom.Next(100) >= info.OrderChance)
 				return null;
 
 			var subject = info.IsIssuerOwner ? issuer.Owner.PlayerActor : issuer;
+			var orderName = info.OrderName;
+			if (info.IsIssuerOwner)
+			{
+				var power = issuer.TraitsImplementing<SupportPower>()
+					.FirstOrDefault(p => p.Info.AllowMultiple && p.Info.OrderName == orderName);
+				if (power != null)
+					orderName += "_" + issuer.ActorID;
+			}
+
 			Order order = null;
 
-			if (info.TargetRangeInCell > 0)
+			if (info.Range > WDist.Zero)
 			{
-				var validActors = world.FindActorsInCircle(issuer.CenterPosition, WDist.FromCells(info.TargetRangeInCell))
+				var validActors = world.FindActorsInCircle(issuer.CenterPosition, info.Range)
 					.Where(a => IsPreferredTarget(issuer, a, info.ValidRelationships, info.ValidTargets, info.InvalidTargets) && IsNotHiddenUnit(issuer, a));
 
 				Actor validActor = null;
-
 				switch (info.TargetDistance)
 				{
-					case TargetDistance.Closest:
-						validActor = validActors.ClosestToIgnoringPath(issuer);
+					case ExternalBotOrderTargetDistance.Closest:
+						validActor = validActors.MinByOrDefault(a => (a.CenterPosition - issuer.CenterPosition).HorizontalLengthSquared);
 						break;
-					case TargetDistance.Furthest:
-						validActor = validActors.OrderByDescending(a => (a.Location - issuer.Location).LengthSquared).FirstOrDefault();
+					case ExternalBotOrderTargetDistance.Furthest:
+						validActor = validActors.MaxByOrDefault(a => (a.CenterPosition - issuer.CenterPosition).HorizontalLengthSquared);
 						break;
-					case TargetDistance.Random:
-						validActor = validActors.RandomOrDefault(world.LocalRandom);
+					case ExternalBotOrderTargetDistance.Random:
+						randomCandidates.AddRange(validActors);
+						validActor = randomCandidates.RandomOrDefault(world.LocalRandom);
+						randomCandidates.Clear();
 						break;
 				}
 
 				if (validActor == null)
 					return null;
 
-				var target = Target.Invalid;
 				if (info.UseTargetLocation)
-					order = new Order(info.OrderName, subject, Target.FromCell(world, validActor.Location), false);
+					order = new Order(orderName, subject, Target.FromCell(world, validActor.Location), false);
 				else
-					order = new Order(info.OrderName, subject, Target.FromActor(validActor), false);
+					order = new Order(orderName, subject, Target.FromActor(validActor), false);
 			}
 
-			return order ??= new Order(info.OrderName, subject, false);
+			return order ??= new Order(orderName, subject, false);
 		}
 
 		void IBotTick.BotTick(IBot bot)
@@ -139,7 +146,7 @@ namespace OpenRA.Mods.CA.Traits
 				if (entry.Key.IsDead || !entry.Key.IsInWorld || entry.Key.Owner != player)
 					continue;
 
-				if (world.LocalRandom.Next(100) > entry.Value.Chance)
+				if (world.LocalRandom.Next(100) >= entry.Value.Chance)
 					continue;
 
 				bot.QueueOrder(entry.Value.Order);
@@ -149,9 +156,11 @@ namespace OpenRA.Mods.CA.Traits
 
 			foreach (var entry in issueOrderToBotEntries)
 			{
-				var order = PhraseEntryFromIssueOrderToBot(entry.Key, entry.Value);
+				var order = entry.Key.IsTraitDisabled ? null : PhraseEntryFromIssueOrderToBot(entry.Value, entry.Key.Info);
 				if (order != null)
 					bot.QueueOrder(order);
+
+				entry.Key.OrderAttemptProcessed();
 			}
 
 			issueOrderToBotEntries.Clear();

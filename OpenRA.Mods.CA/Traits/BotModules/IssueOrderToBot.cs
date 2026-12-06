@@ -16,7 +16,7 @@ using OpenRA.Traits;
 namespace OpenRA.Mods.CA.Traits
 {
 	[Flags]
-	public enum OrderTriggers
+	public enum BotOrderTriggers
 	{
 		None = 0,
 		Attack = 1,
@@ -30,39 +30,56 @@ namespace OpenRA.Mods.CA.Traits
 	public class IssueOrderToBotInfo : ConditionalTraitInfo
 	{
 		[Desc("Events leading to the actor issue order. Possible values are: None, Attack, Damage, Heal, Periodically, BecomingIdle.")]
-		public readonly OrderTriggers OrderTrigger = OrderTriggers.Attack | OrderTriggers.Damage;
+		public readonly BotOrderTriggers OrderTrigger = BotOrderTriggers.Attack | BotOrderTriggers.Damage;
 
 		[FieldLoader.Require]
 		[Desc("Order name to issue.")]
 		public readonly string OrderName = null;
 
-		[Desc("Chance of the order take effect.")]
+		[Desc("Chance of an order attempt succeeding, as a percentage from 0 to 100.")]
 		public readonly int OrderChance = 50;
 
-		[Desc("Order's target range. <0 means disable targeting.")]
-		public readonly int TargetRangeInCell = -1;
+		[Desc("Order's target range. Zero means the order is untargeted.")]
+		public readonly WDist Range = WDist.Zero;
 
-		[Desc("Should the player be the subject of the order. It is the actor by default.", "Can use this to issue support power order.")]
+		[Desc("Should the player be the subject of the order (it is the actor by default).", "Can use this to issue support power order.")]
 		public readonly bool IsIssuerOwner = false;
 
-		[Desc("What player relationships are affected.")]
+		[Desc("Affected player relationships.")]
 		public readonly PlayerRelationship ValidRelationships = PlayerRelationship.Enemy;
 
-		[Desc("What types of targets are affected.")]
+		[Desc("Affected target types.")]
 		public readonly BitSet<TargetableType> ValidTargets;
 
-		[Desc("What types of targets are unaffected.", "Overrules ValidTargets.")]
+		[Desc("Unaffected target types. Overrides ValidTargets.")]
 		public readonly BitSet<TargetableType> InvalidTargets;
 
-		[Desc("Use Target's Location.")]
+		[Desc("Target the target actor's location instead of the actor.")]
 		public readonly bool UseTargetLocation = true;
 
-		[Desc("Delay between two successful issued orders.")]
+		[Desc("Ticks between queued orders, and before retrying an unsuccessful attempt.",
+			"Queueing an order does not guarantee that it will execute.")]
 		public readonly int OrderInterval = 2500;
 
-		[Desc("Should attack the furthest or closest target. Possible values are Closest, Furthest, Random",
-			"Multiple values mean the distance randomizes between them")]
-		public readonly TargetDistance TargetDistance = TargetDistance.Closest;
+		[Desc("Choose the closest, furthest, or a random target. Distance is measured horizontally between actor centers.")]
+		public readonly ExternalBotOrderTargetDistance TargetDistance = ExternalBotOrderTargetDistance.Closest;
+
+		public override void RulesetLoaded(Ruleset rules, ActorInfo ai)
+		{
+			base.RulesetLoaded(rules, ai);
+
+			if (OrderChance < 0 || OrderChance > 100)
+				throw new YamlException($"IssueOrderToBot.OrderChance on '{ai.Name}' must be between 0 and 100.");
+
+			if (OrderInterval < 0)
+				throw new YamlException($"IssueOrderToBot.OrderInterval on '{ai.Name}' must not be negative.");
+
+			if (Range < WDist.Zero)
+				throw new YamlException($"IssueOrderToBot.Range on '{ai.Name}' must not be negative.");
+
+			if (TargetDistance != ExternalBotOrderTargetDistance.Closest && TargetDistance != ExternalBotOrderTargetDistance.Furthest && TargetDistance != ExternalBotOrderTargetDistance.Random)
+				throw new YamlException($"IssueOrderToBot.TargetDistance on '{ai.Name}' must be Closest, Furthest, or Random.");
+		}
 
 		public override object Create(ActorInitializer init) { return new IssueOrderToBot(this); }
 	}
@@ -71,6 +88,7 @@ namespace OpenRA.Mods.CA.Traits
 		INotifyCreated, INotifyOwnerChanged, INotifyBecomingIdle
 	{
 		int orderTicks;
+		bool orderPending;
 		ExternalBotOrdersManager orderManager;
 
 		public IssueOrderToBot(IssueOrderToBotInfo info)
@@ -83,10 +101,16 @@ namespace OpenRA.Mods.CA.Traits
 
 		void TryIssueOrder(Actor self)
 		{
-			if (!orderManager.ManagerRunning || orderTicks > 0 || orderManager.IsTraitDisabled)
+			if (!orderManager.ManagerRunning || orderPending || orderTicks > 0 || orderManager.IsTraitDisabled)
 				return;
 
-			orderManager.AddEntryFromIssueOrderToBot(self, Info);
+			orderManager.AddEntryFromIssueOrderToBot(self, this);
+			orderPending = true;
+		}
+
+		public void OrderAttemptProcessed()
+		{
+			orderPending = false;
 			orderTicks = Info.OrderInterval;
 		}
 
@@ -95,7 +119,7 @@ namespace OpenRA.Mods.CA.Traits
 			if (!orderManager.ManagerRunning || IsTraitDisabled || orderManager.IsTraitDisabled)
 				return;
 
-			if (Info.OrderTrigger.HasFlag(OrderTriggers.Attack))
+			if (Info.OrderTrigger.HasFlag(BotOrderTriggers.Attack))
 				TryIssueOrder(self);
 		}
 
@@ -106,7 +130,10 @@ namespace OpenRA.Mods.CA.Traits
 			if (!orderManager.ManagerRunning || IsTraitDisabled || orderManager.IsTraitDisabled)
 				return;
 
-			if (--orderTicks < 0 && Info.OrderTrigger.HasFlag(OrderTriggers.Periodically))
+			if (orderTicks > 0)
+				orderTicks--;
+
+			if (orderTicks == 0 && Info.OrderTrigger.HasFlag(BotOrderTriggers.Periodically))
 				TryIssueOrder(self);
 		}
 
@@ -115,15 +142,17 @@ namespace OpenRA.Mods.CA.Traits
 			if (!orderManager.ManagerRunning || IsTraitDisabled || orderManager.IsTraitDisabled)
 				return;
 
-			if (e.Damage.Value > 0 && Info.OrderTrigger.HasFlag(OrderTriggers.Damage))
+			if (e.Damage.Value > 0 && Info.OrderTrigger.HasFlag(BotOrderTriggers.Damage))
 				TryIssueOrder(self);
 
-			if (e.Damage.Value < 0 && Info.OrderTrigger.HasFlag(OrderTriggers.Heal))
+			if (e.Damage.Value < 0 && Info.OrderTrigger.HasFlag(BotOrderTriggers.Heal))
 				TryIssueOrder(self);
 		}
 
 		void INotifyOwnerChanged.OnOwnerChanged(Actor self, Player oldOwner, Player newOwner)
 		{
+			orderManager.RemoveEntryFromIssueOrderToBot(this);
+			orderPending = false;
 			orderManager = newOwner.PlayerActor.Trait<ExternalBotOrdersManager>();
 		}
 
@@ -132,7 +161,7 @@ namespace OpenRA.Mods.CA.Traits
 			if (!orderManager.ManagerRunning || IsTraitDisabled || orderManager.IsTraitDisabled)
 				return;
 
-			if (Info.OrderTrigger.HasFlag(OrderTriggers.BecomingIdle))
+			if (Info.OrderTrigger.HasFlag(BotOrderTriggers.BecomingIdle))
 				TryIssueOrder(self);
 		}
 	}

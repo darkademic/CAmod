@@ -6457,11 +6457,11 @@ IOK:
 		Instant: true
 		StartsFullyCharged: true
 		RequiresCondition: initialized
-	IssueOrderToBot:  ## works like AutoTarget for bots
+	IssueOrderToBot:
 		RequiresCondition: initialized && !build-incomplete
 		OrderName: GrantTimedConditionOnDeploy
 		OrderTrigger: Periodically
-		TargetRangeInCell: 5
+		Range: 5c0
 		ValidTargets: Cyborg, Vehicle, Ship, Infantry
 		InvalidTargets: ChaosImmune
 		OrderChance: 100

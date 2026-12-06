@@ -675,7 +675,7 @@ S4:
 		RequiresCondition:  blink-upgrade && !being-warped && !reapersnare && !parachute && !berserk
 		OrderChance: 100
 		OrderInterval: 380
-		TargetRangeInCell: 15
+		Range: 15c0
 		ValidTargets: Ground, Air
 		ValidRelationships: Ally
 		TargetDistance: Furthest
@@ -749,7 +749,7 @@ MRDR:
 		RequiresCondition:  blink-upgrade && !being-warped && !reapersnare && !parachute && !berserk
 		OrderChance: 100
 		OrderInterval: 380
-		TargetRangeInCell: 15
+		Range: 15c0
 		ValidTargets: Ground, Air
 		ValidRelationships: Ally
 		TargetDistance: Furthest
@@ -855,7 +855,7 @@ WCHR:
 		RequiresCondition:  blink-upgrade && !being-warped && !reapersnare && !parachute && !berserk
 		OrderChance: 100
 		OrderInterval: 380
-		TargetRangeInCell: 15
+		Range: 15c0
 		ValidTargets: Ground, Air
 		ValidRelationships: Ally
 		TargetDistance: Furthest
@@ -1509,7 +1509,7 @@ MAST:
 		OrderTrigger: Attack
 		OrderChance: 100
 		OrderInterval: 80  ## When this trait is disabled, the countdown will stop
-		TargetRangeInCell: 12
+		Range: 12c0
 		ValidTargets: Infantry, Vehicle
 		ValidRelationships: Enemy
 		TargetDistance: Random

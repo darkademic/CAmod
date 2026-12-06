@@ -2297,7 +2297,7 @@ JEEP:
 		OrderName: GrantTimedConditionOnDeploy
 		OrderTrigger: Periodically
 		OrderChance: 100
-		OrderInterval: 1505
+		OrderInterval: 1500
 	GrantConditionOnPrerequisite@Optics:
 		Condition: optics-upgrade
 		Prerequisites: optics.upgrade
@@ -3094,7 +3094,7 @@ CTNK:
 		RequiresCondition: !empdisable && !being-warped && !chronoshifted && !berserk
 		OrderChance: 100
 		OrderInterval: 380
-		TargetRangeInCell: 12
+		Range: 12c0
 		ValidTargets: Ground, Air
 		ValidRelationships: Ally
 		TargetDistance: Furthest
@@ -3583,7 +3583,7 @@ BGGY:
 		OrderTrigger: Attack
 		OrderChance: 100
 		OrderInterval: 760
-		TargetRangeInCell: 12
+		Range: 12c0
 		ValidTargets: Infantry, Vehicle, Defense
 		ValidRelationships: Enemy
 		TargetDistance: Random
@@ -9291,10 +9291,10 @@ CHPR:
 	IssueOrderToBot:
 		OrderName: PortableChronoTeleport
 		OrderTrigger: Damage
-		RequiresCondition:  hp-below-50-perc && !empdisable && !being-warped && !chronoshifted && !berserk
+		RequiresCondition: hp-below-50-perc && !empdisable && !being-warped && !chronoshifted && !berserk
 		OrderChance: 100
 		OrderInterval: 380
-		TargetRangeInCell: 12
+		Range: 12c0
 		ValidTargets: Ground, Air
 		ValidRelationships: Ally
 		TargetDistance: Furthest
@@ -9912,10 +9912,10 @@ XO:
 	IssueOrderToBot:
 		OrderName: TargetedLeapOrderLeap
 		OrderTrigger: Damage
-		RequiresCondition:  !being-warped && !empdisable && !parachute && !berserk 
+		RequiresCondition:  !being-warped && !empdisable && !parachute && !berserk
 		OrderChance: 100
 		OrderInterval: 255
-		TargetRangeInCell: 7
+		Range: 7c0
 		ValidTargets: Ground, Air
 		ValidRelationships: Ally
 		TargetDistance: Furthest

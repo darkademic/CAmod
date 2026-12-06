@@ -2663,7 +2663,7 @@ CONF:
 		OrderTrigger: BecomingIdle, Attack
 		OrderChance: 100
 		OrderInterval: 760
-		TargetRangeInCell: 3
+		Range: 3c0
 		ValidTargets: Infantry, Cyborg
 		ValidRelationships: Ally
 		TargetDistance: Closest
@@ -4532,7 +4532,7 @@ ENLI:
 		UseTargetLocation: false
 		OrderChance: 100
 		OrderInterval: 505
-		TargetRangeInCell: 7
+		Range: 7c0
 		ValidTargets: Vehicle, Ship, Building
 		InvalidTargets: Cyborg, EmpImmune
 		ValidRelationships: Enemy
@@ -4921,10 +4921,10 @@ ZTRP:
 	IssueOrderToBot:
 		OrderName: TargetedLeapOrderLeap
 		OrderTrigger: Damage
-		RequiresCondition:  !being-warped && !reapersnare && !parachute && !berserk
+		RequiresCondition: !being-warped && !reapersnare && !parachute && !berserk
 		OrderChance: 100
 		OrderInterval: 255
-		TargetRangeInCell: 7
+		Range: 7c0
 		ValidTargets: Ground, Air
 		ValidRelationships: Ally
 		TargetDistance: Furthest
@@ -4980,7 +4980,7 @@ ZRAI:
 		MaxDistance: 10
 		Speed: 200
 	IssueOrderToBot:
-		TargetRangeInCell: 10
+		Range: 10c0
 	EncyclopediaExtras:
 		AdditionalInfo: Requires Seek & Destroy Strategy.
 
@@ -5487,7 +5487,7 @@ REAP:
 		UseTargetLocation: false
 		OrderChance: 100
 		OrderInterval: 380
-		TargetRangeInCell: 8
+		Range: 8c0
 		ValidTargets: Infantry, Cyborg
 		ValidRelationships: Enemy
 		TargetDistance: Random

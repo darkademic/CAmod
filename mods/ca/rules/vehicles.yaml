@@ -4383,6 +4383,8 @@ MTNK.Drone:
 		TargetTypes: MindControlImmune
 	Targetable@ChaosImmune:
 		TargetTypes: ChaosImmune
+	Targetable@DriverKillImmune:
+		TargetTypes: DriverKillImmune
 	ChangesHealth:
 		PercentageStep: 1
 		Delay: 25
@@ -4636,6 +4638,9 @@ MDRN.Attached:
 	-PowerMultiplier@HACKED:
 	-ChronoshiftableCA:
 	-HealthCapDamageMultiplier@CHRONO:
+	-ExternalCondition@NREPAIR:
+	DummyConditionGranter@NREPAIR:
+		Condition: nrepair
 	-ExternalCondition@NSHIELD:
 	DummyConditionGranter@NSHIELD:
 		Condition: nshield

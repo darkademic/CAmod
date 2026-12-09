@@ -1831,7 +1831,7 @@ POWR:
 		Amount: 100
 	ScalePowerWithHealth:
 	Sellable:
-		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !discpowerdrain
+		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !powerdrain
 	WithDeathAnimation:
 		DeathSequence: dead
 		UseDeathTypeSuffix: false
@@ -1873,11 +1873,11 @@ APWR:
 	WithBuildingBib:
 	Power:
 		Amount: 200
-	Power@DiscPowerDrain:
+	Power@PowerDrain:
 		Amount: -400
 	ScalePowerWithHealth:
 	Sellable:
-		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !discpowerdrain
+		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !powerdrain
 	WithDeathAnimation:
 		DeathSequence: dead
 		UseDeathTypeSuffix: false
@@ -1926,11 +1926,11 @@ NPWR:
 	WithBuildingBib:
 	Power:
 		Amount: 1000
-	Power@DiscPowerDrain:
+	Power@PowerDrain:
 		Amount: -2000
 	ScalePowerWithHealth:
 	Sellable:
-		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !discpowerdrain
+		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !powerdrain
 	WithDeathAnimation:
 		DeathSequence: dead
 		UseDeathTypeSuffix: false
@@ -1997,6 +1997,8 @@ TPWR:
 		DestroyedSounds: bpowdieb.aud
 	Power:
 		Amount: 300
+	Power@PowerDrain:
+		Amount: -300
 	-ScalePowerWithHealth:
 	ProximityExternalCondition@TeslaBoost:
 		Condition: charged
@@ -3236,7 +3238,7 @@ NUKE:
 		Amount: 100
 	ScalePowerWithHealth:
 	Sellable:
-		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !discpowerdrain
+		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !powerdrain
 	ProvidesPrerequisite@buildingname:
 	ProvidesPrerequisite@anypower:
 		Prerequisite: anypower
@@ -3285,12 +3287,12 @@ NUK2:
 	WithBuildingBib:
 	Power:
 		Amount: 200
-	Power@DiscPowerDrain:
+	Power@PowerDrain:
 		Amount: -400
 	ProvidesPrerequisite@buildingname:
 	ScalePowerWithHealth:
 	Sellable:
-		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !discpowerdrain
+		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !powerdrain
 	Encyclopedia:
 		Category: GDI/Buildings; Nod/Buildings
 

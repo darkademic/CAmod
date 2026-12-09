@@ -1504,7 +1504,7 @@ MAST:
 		RequiresCondition: !being-warped && mspk-ammo
 		AmmoPool: mspk
 	IssueOrderToBot:
-		RequiresCondition:  !being-warped && mspk-ammo && !parachute && !reapersnare 
+		RequiresCondition:  !being-warped && mspk-ammo && !parachute && !reapersnare
 		OrderName: SpawnActorAbility
 		OrderTrigger: Attack
 		OrderChance: 100
@@ -2126,7 +2126,7 @@ LCHR:
 	Inherits@SLOWCRUSH: ^SlowedByCrushing
 	Inherits@SCRINVEHICLEVOICE: ^ScrinVehicleVoice
 	Valued:
-		Cost: 1000
+		Cost: 1100
 	Tooltip:
 		Name: Leecher
 	Selectable:
@@ -4816,7 +4816,7 @@ REAC:
 		Amount: 100
 	ScalePowerWithHealth:
 	Sellable:
-		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !discpowerdrain
+		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !powerdrain
 	ProvidesPrerequisite@buildingname:
 
 REA2:
@@ -4854,12 +4854,12 @@ REA2:
 	WithBuildingBib:
 	Power:
 		Amount: 200
-	Power@DiscPowerDrain:
+	Power@PowerDrain:
 		Amount: -400
 	ProvidesPrerequisite@buildingname:
 	ScalePowerWithHealth:
 	Sellable:
-		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !discpowerdrain
+		RequiresCondition: !build-incomplete && !c4 && !being-captured && !being-warped && !hacked && !powerdrain
 
 PROC.SCRIN:
 	Inherits: ^ScrinBuilding

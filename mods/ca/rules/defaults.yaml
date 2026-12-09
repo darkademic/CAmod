@@ -824,22 +824,17 @@
 		TargetTypes: PowerDrainable
 	ExternalCondition@POWERDRAIN:
 		Condition: powerdrain
-	PowerMultiplier@POWERDRAIN:
-		Modifier: 0
-		RequiresCondition: powerdrain
-	ExternalCondition@DiscPowerDrain:
-		Condition: discpowerdrain
-	Power@DiscPowerDrain:
+	Power@PowerDrain:
 		Amount: -200
-		RequiresCondition: discpowerdrain
+		RequiresCondition: powerdrain
 	WithColoredOverlay@POWERDRAIN:
-		RequiresCondition: powerdrain || discpowerdrain
+		RequiresCondition: powerdrain
 		Color: 000000b4
 	WithDecoration@POWERDRAIN:
 		Image: poweroff
 		Sequence: offline
 		Palette: chrome
-		RequiresCondition: powerdrain || discpowerdrain
+		RequiresCondition: powerdrain
 		Position: Center
 		ValidRelationships: Ally, Enemy, Neutral
 
@@ -1519,7 +1514,7 @@
 		BlinkPattern: on, off
 		RequiresSelection: True
 		ValidRelationships: Ally, Neutral
-	ExternalCondition@NREPAIR-AI:
+	ExternalCondition@NREPAIR:
 		Condition: nrepair
 	WithIdleOverlay@NSHIELD:
 		Sequence: idle

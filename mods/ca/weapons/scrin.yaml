@@ -1956,22 +1956,25 @@ LeecherBeam:
 	ReloadDelay: 60
 	Burst: 9
 	BurstDelays: 5
-	Projectile: PlasmaBeam
-		Duration: 7
-		Colors: ee000008
-		InnerLightness: 200
-		OuterLightness: 100
-		Radius: 2
-		Distortion: 150
-		DistortionAnimation: 150
-		SegmentLength: 350
+	Projectile: EnergyBolt
 		Inaccuracy: 128
-		GlowColor: ff0000
+		Width: 32
+		Color: ff444490
+		SecondaryBeam: true
+		SecondaryBeamWidth: 64
+		SecondaryBeamColor: cc000070
+		Speed: 350
+		Duration: 15
+		SegmentLength: 256
+		MaxJitterRate: 64
+		MaxJitterHorizontal: 128
+		MaxJitterVertical: 128
+		Reversed: true
 		GlowScale: 0.4
+		ZOffset: 2048
 	Warhead@1Dam: SpreadDamage
-		Spread: 288
-		Falloff: 100, 45, 20, 7, 0
-		Damage: 3250
+		Spread: 42
+		Damage: 3850
 		DamageTypes: Prone50Percent, TriggerProne, AtomizedDeath, FlakVestMitigatedMinor
 		Versus:
 			None: 100
@@ -1990,6 +1993,28 @@ LeecherBeam:
 		ExplosionPalette: scrin
 		Image: leechhitlg
 		Inaccuracy: 256
+	Warhead@Arc: FireShrapnel
+		Weapon: LeecherBeamArc
+		Amount: 1
+		AimChance: 100
+		ThrowWithoutTarget: false
+		AimTargetStances: Enemy, Neutral
+
+LeecherBeamArc:
+	Inherits: LeecherBeam
+	ValidTargets: Vehicle, Ship, Infantry
+	Range: 2c512
+	-StartBurstReport:
+	-Burst:
+	-BurstDelays:
+	-Warhead@Arc:
+	Warhead@3Eff: CreateEffect
+		Image: leechhit
+	Projectile: EnergyBolt
+		Width: 24
+		SecondaryBeamWidth: 48
+		Speed: 250
+		Duration: 7
 
 LeecherOrb:
 	ReloadDelay: 5
@@ -2024,10 +2049,11 @@ CoalescenceZap:
 	Range: 3c512
 	ValidTargets: Infantry, Vehicle, Structure, Ship
 	Burst: 7
-	Projectile: PlasmaBeam
-		Duration: 6
-		Inaccuracy: 0
-		Colors: ee000006
+	Projectile: EnergyBolt
+		Speed: 550
+		Duration: 7
+		Color: ff444470
+		SecondaryBeamColor: cc000050
 	Warhead@1Dam: SpreadDamage
 		Spread: 160
 		Damage: 150
@@ -2046,6 +2072,7 @@ CoalescenceZap:
 		Duration: 30
 		Condition: slowed
 		ValidTargets: Vehicle, Cyborg
+	-Warhead@Arc:
 
 GreaterCoalescenceSpawner:
 	ReloadDelay: 999
@@ -2093,10 +2120,19 @@ TiberiumCoalescenceZap:
 	Inherits: GreaterCoalescenceZap
 	Range: 4c512
 	ValidTargets: Infantry, Vehicle, Structure, Ship, Air, AirSmall
+	-Projectile:
 	Projectile: PlasmaBeam
-		Colors: 00880006
 		Duration: 9
+		Colors: 00880006
+		InnerLightness: 200
+		OuterLightness: 100
+		Radius: 2
+		Distortion: 150
+		DistortionAnimation: 150
+		SegmentLength: 350
+		Inaccuracy: 128
 		GlowColor: 006600
+		GlowScale: 0.4
 	Warhead@1Dam: SpreadDamage
 		Damage: 800
 		Versus:

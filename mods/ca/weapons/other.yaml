@@ -3653,7 +3653,7 @@ FloatingDiscPowerDrainer:
 	Warhead@PowerDrain: GrantExternalConditionCA
 		Range: 0c128
 		Duration: 11
-		Condition: discpowerdrain
+		Condition: powerdrain
 		ValidRelationships: Enemy
 		ValidTargets: PowerDrainable
 

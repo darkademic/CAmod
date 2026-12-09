@@ -13,6 +13,7 @@ using System.Linq;
 using OpenRA.Mods.Cnc.Traits;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
+using OpenRA.Primitives;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.CA.Traits
@@ -24,6 +25,11 @@ namespace OpenRA.Mods.CA.Traits
 		[ActorReference]
 		[Desc("Actor types to manage using their Infiltrates trait.")]
 		public readonly HashSet<string> InfiltratingActorTypes = new();
+
+		[ActorReference(dictionaryReference: LintDictionaryReference.Keys)]
+		[Desc("Optional target types for each infiltrating actor type, in addition to its Infiltrates requirements.",
+			"Actors not listed have no additional target type restrictions.")]
+		public readonly Dictionary<string, BitSet<TargetableType>> InfiltratorTargetTypes = new();
 
 		[Desc("Minimum delay in ticks between assigning infiltration orders.")]
 		public readonly int MinimumInfiltrationDelay = 500;
@@ -91,9 +97,11 @@ namespace OpenRA.Mods.CA.Traits
 				if (infiltrates.Length == 0)
 					continue;
 
+				var hasTargetTypes = Info.InfiltratorTargetTypes.TryGetValue(infiltrator.Info.Name, out var targetTypes);
 				var target = world.Actors
 					.Where(a => !a.IsDead && a.IsInWorld && a != infiltrator &&
 						(!Info.CheckTargetsForVisibility || a.CanBeViewedByPlayer(player)) &&
+						(!hasTargetTypes || targetTypes.Overlaps(a.GetEnabledTargetTypes())) &&
 						a.IsTargetableBy(infiltrator) && infiltrates.Any(t => t.CanInfiltrateTarget(infiltrator, Target.FromActor(a))))
 					.OrderBy(a => (a.CenterPosition - infiltrator.CenterPosition).LengthSquared)
 					.WithPathFrom(infiltrator)

@@ -1445,6 +1445,18 @@ THF:
 		CaptureTypes: vehicle
 		PlayerExperience: 15
 		Voice: Hijack
+	IssueOrderToBot:
+		RequiresCondition: !being-warped && !blinded  && !parachute && !reapersnare && !berserk
+		OrderName: CaptureActor
+		OrderTrigger: Periodically
+		UseTargetLocation: false
+		OrderChance: 50
+		OrderInterval: 100
+		Range: 6c0
+		ValidTargets: Vehicle
+		InvalidTargets: DriverKillImmune, ChaosImmune, MindControlImmune, Water, Underwater
+		ValidRelationships: Enemy, Neutral
+		TargetDistance: Closest
 	Voiced:
 		VoiceSet: ThiefVoice
 	-TakeCover:
@@ -2448,6 +2460,18 @@ SAB:
 		Voice: Move
 	Armament:
 		Weapon: SilencedPPK
+	IssueOrderToBot:
+		RequiresCondition: !being-warped && !blinded  && !parachute && !reapersnare && !berserk
+		OrderName: Attack
+		OrderTrigger: Damage
+		UseTargetLocation: false
+		OrderChance: 100
+		OrderInterval: 66
+		Range: 5c0
+		ValidTargets: Infantry
+		InvalidTargets: Vehicle, Water, Underwater
+		ValidRelationships: Enemy
+		TargetDistance: Closest
 	Armament@BATF:
 		Name: batf
 		Weapon: SilencedPPKBATF

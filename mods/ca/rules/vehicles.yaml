@@ -7626,6 +7626,12 @@ TITN:
 		RequiresCondition: seek2 && !gyrostabilizers
 	RangeMultiplier@SEEK3:
 		RequiresCondition: seek3 && !gyrostabilizers
+	IssueOrderToBot:
+		OrderName: GrantTimedConditionOnDeploy
+		RequiresCondition: gyro-upgrade && !empdisable && !being-warped && !blinded && !berserk
+		OrderTrigger: Periodically
+		OrderChance: 60
+		OrderInterval: 2100
 	Encyclopedia:
 		Category: GDI/Vehicles
 	EncyclopediaExtras:
@@ -7766,6 +7772,12 @@ JUGG:
 		Modifier: 135
 	ReloadDelayMultiplier@GYRO:
 		Modifier: 135
+	IssueOrderToBot:
+		OrderName: GrantTimedConditionOnDeploy
+		RequiresCondition: gyro-upgrade && !empdisable && !being-warped && !blinded && !berserk
+		OrderTrigger: Periodically
+		OrderChance: 60
+		OrderInterval: 2100
 	Carryable:
 		LocalOffset: 0,0,700
 	-Crushable:

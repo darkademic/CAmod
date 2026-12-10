@@ -5392,6 +5392,16 @@ STNK.Nod:
 	GrantConditionToAttached@Cloak:
 		Condition: inherited-cloak
 		RequiresCondition: hidden || invisibility
+	IssueOrderToBot@AI: ## hit and run
+		OrderName: Move
+		OrderTrigger: Damage
+		OrderChance: 100
+		OrderInterval: 80
+		Range: 9c0
+		ValidTargets: Ground
+		InvalidTargets: Husk
+		ValidRelationships: Ally
+		TargetDistance: Furthest
 	Encyclopedia:
 		Category: Nod/Vehicles
 
@@ -5505,6 +5515,16 @@ HSTK:
 	GrantConditionToAttached@Cloak:
 		Condition: inherited-cloak
 		RequiresCondition: hidden || invisibility
+	IssueOrderToBot@AI: ## hit and run
+		OrderName: Move
+		OrderTrigger: Damage
+		OrderChance: 100
+		OrderInterval: 80
+		Range: 9c0
+		ValidTargets: Ground
+		InvalidTargets: Husk
+		ValidRelationships: Ally
+		TargetDistance: Furthest
 	Encyclopedia:
 		Category: Nod/Vehicles
 	EncyclopediaExtras:

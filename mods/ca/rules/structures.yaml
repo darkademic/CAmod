@@ -1998,7 +1998,7 @@ TPWR:
 	Power:
 		Amount: 300
 	Power@PowerDrain:
-		Amount: -300
+		Amount: -600
 	-ScalePowerWithHealth:
 	ProximityExternalCondition@TeslaBoost:
 		Condition: charged

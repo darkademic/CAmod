@@ -209,6 +209,9 @@ World:
 		ValidTargets: Wall
 		Priority: 0
 		RequiresCondition: owned-by-ai
+	StopAfterAttacking@Walls:
+		ValidTargets: Wall
+		RequiresCondition: owned-by-ai
 
 ARTY:
 	Inherits@AttacksWalls: ^AttacksWalls
@@ -225,6 +228,15 @@ PTNK:
 ISU:
 	Inherits@AttacksWalls: ^AttacksWalls
 
+E2:
+	Inherits@AttacksWalls: ^AttacksWalls
+
+N2:
+	Inherits@AttacksWalls: ^AttacksWalls
+
+S4:
+	Inherits@AttacksWalls: ^AttacksWalls
+
 E3:
 	Inherits@AttacksWalls: ^AttacksWalls
 
@@ -234,13 +246,16 @@ N3:
 S3:
 	Inherits@AttacksWalls: ^AttacksWalls
 
-S4:
+N3C:
 	Inherits@AttacksWalls: ^AttacksWalls
 
 MRDR:
 	Inherits@AttacksWalls: ^AttacksWalls
 
 BJET:
+	Inherits@AttacksWalls: ^AttacksWalls
+
+DELP:
 	Inherits@AttacksWalls: ^AttacksWalls
 
 DISR:

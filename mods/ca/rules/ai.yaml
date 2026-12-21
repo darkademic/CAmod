@@ -1076,6 +1076,7 @@ Player:
 			tow.upgrade: 1
 			pointdef.upgrade: 1
 			hypersonic.upgrade: 1
+			gyro.upgrade: 1
 			hailstorm.upgrade: 1
 			hammerhead.upgrade: 1
 			railgun.upgrade: 1
@@ -1352,6 +1353,7 @@ Player:
 			tow.upgrade: 1
 			pointdef.upgrade: 1
 			hypersonic.upgrade: 1
+			gyro.upgrade: 1
 			hailstorm.upgrade: 1
 			hammerhead.upgrade: 1
 			railgun.upgrade: 1
@@ -1627,6 +1629,7 @@ Player:
 			tow.upgrade: 1
 			pointdef.upgrade: 1
 			hypersonic.upgrade: 1
+			gyro.upgrade: 1
 			hailstorm.upgrade: 1
 			hammerhead.upgrade: 1
 			railgun.upgrade: 1
@@ -1902,6 +1905,7 @@ Player:
 			tow.upgrade: 1
 			pointdef.upgrade: 1
 			hypersonic.upgrade: 1
+			gyro.upgrade: 1
 			hailstorm.upgrade: 1
 			hammerhead.upgrade: 1
 			railgun.upgrade: 1
@@ -2141,6 +2145,7 @@ Player:
 			tow.upgrade: 1
 			pointdef.upgrade: 1
 			hypersonic.upgrade: 1
+			gyro.upgrade: 1
 			hailstorm.upgrade: 1
 			hammerhead.upgrade: 1
 			railgun.upgrade: 1

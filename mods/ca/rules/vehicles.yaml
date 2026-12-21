@@ -5397,6 +5397,16 @@ STNK.Nod:
 	GrantConditionToAttached@Cloak:
 		Condition: inherited-cloak
 		RequiresCondition: hidden || invisibility
+	IssueOrderToBot@AI: ## hit and run
+		OrderName: Move
+		OrderTrigger: Damage
+		OrderChance: 100
+		OrderInterval: 80
+		Range: 9c0
+		ValidTargets: Ground
+		InvalidTargets: Husk
+		ValidRelationships: Ally
+		TargetDistance: Furthest
 	Encyclopedia:
 		Category: Nod/Vehicles
 
@@ -5510,6 +5520,16 @@ HSTK:
 	GrantConditionToAttached@Cloak:
 		Condition: inherited-cloak
 		RequiresCondition: hidden || invisibility
+	IssueOrderToBot@AI: ## hit and run
+		OrderName: Move
+		OrderTrigger: Damage
+		OrderChance: 100
+		OrderInterval: 80
+		Range: 9c0
+		ValidTargets: Ground
+		InvalidTargets: Husk
+		ValidRelationships: Ally
+		TargetDistance: Furthest
 	Encyclopedia:
 		Category: Nod/Vehicles
 	EncyclopediaExtras:
@@ -7631,6 +7651,12 @@ TITN:
 		RequiresCondition: seek2 && !gyrostabilizers
 	RangeMultiplier@SEEK3:
 		RequiresCondition: seek3 && !gyrostabilizers
+	IssueOrderToBot:
+		OrderName: GrantTimedConditionOnDeploy
+		RequiresCondition: gyro-upgrade && !empdisable && !being-warped && !blinded && !berserk
+		OrderTrigger: Periodically
+		OrderChance: 60
+		OrderInterval: 2100
 	Encyclopedia:
 		Category: GDI/Vehicles
 	EncyclopediaExtras:
@@ -7771,6 +7797,12 @@ JUGG:
 		Modifier: 135
 	ReloadDelayMultiplier@GYRO:
 		Modifier: 135
+	IssueOrderToBot:
+		OrderName: GrantTimedConditionOnDeploy
+		RequiresCondition: gyro-upgrade && !empdisable && !being-warped && !blinded && !berserk
+		OrderTrigger: Periodically
+		OrderChance: 60
+		OrderInterval: 2100
 	Carryable:
 		LocalOffset: 0,0,700
 	-Crushable:

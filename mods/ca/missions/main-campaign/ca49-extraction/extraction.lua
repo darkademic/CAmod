@@ -15,6 +15,8 @@ RebelStructures = {
 	RebelStructures12
 }
 
+RebelStructuresReclaimed = {}
+
 NodStrandedUnits = {
     NodStrandedUnits1,
     NodStrandedUnits2,
@@ -22,6 +24,8 @@ NodStrandedUnits = {
     NodStrandedUnits4,
 	NodStrandedUnits5
 }
+
+NodUnitsFound = {}
 
 DeadlineTime = {
 	easy = DateTime.Minutes(20),
@@ -176,7 +180,9 @@ WorldLoaded = function()
 
     Utils.Do(NodStrandedUnits, function(w)
         Trigger.OnEnteredProximityTrigger(w.CenterPosition, WDist.New(6 * 1024), function(a, id)
-            if IsMissionPlayer(a.Owner) and a.HasProperty("Move") then
+			local waypointId = tostring(w)
+            if IsMissionPlayer(a.Owner) and a.HasProperty("Move") and not NodUnitsFound[waypointId] then
+				NodUnitsFound[waypointId] = true
                 Trigger.RemoveProximityTrigger(id)
                 local nodUnits = Map.ActorsInCircle(w.CenterPosition, WDist.New(6 * 1024), function(a)
                     return a.Owner == NodInactive
@@ -195,7 +201,9 @@ WorldLoaded = function()
 
     Utils.Do(RebelStructures, function(w)
         Trigger.OnEnteredProximityTrigger(w.CenterPosition, WDist.New(11 * 1024), function(a, id)
-            if IsMissionPlayer(a.Owner) and a.HasProperty("Move") then
+			local waypointId = tostring(w)
+            if IsMissionPlayer(a.Owner) and a.HasProperty("Move") and not RebelStructuresReclaimed[waypointId] then
+				RebelStructuresReclaimed[waypointId] = true
                 Trigger.RemoveProximityTrigger(id)
                 local rebelStructures = Map.ActorsInCircle(w.CenterPosition, WDist.New(11 * 1024), function(a)
                     return a.Owner == ScrinRebelsInactive

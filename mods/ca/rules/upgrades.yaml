@@ -767,7 +767,7 @@ upgc.drop:
 	UpdatesCount:
 		Type: StrategyLevel
 	WithProductionIconOverlay:
-		Prerequisites: dropzone
+		Prerequisites: upgc.drop
 
 #########################NOD#########
 ########################################

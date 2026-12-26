@@ -2289,7 +2289,17 @@
 		StationaryInterval: 18
 		MovingInterval: 6
 
+^AutoTargetBerserkable:
+	AutoTargetPriority@BERSERK:
+		RequiresCondition: berserkactive
+		Priority: 20
+		ValidTargets: Ground, Water, Air, AirSmall
+		InvalidTargets: NoAutoTarget
+	DummyConditionGranter@BERSERK:
+		Condition: berserkactive
+
 ^AutoTargetGround:
+	Inherits: ^AutoTargetBerserkable
 	AutoTarget:
 		AttackAnythingCondition: stance-attackanything
 	AutoTargetPriority@DEFAULT:
@@ -2327,6 +2337,7 @@
 		InvalidTargets: NoAutoTarget
 
 ^AutoTargetAir:
+	Inherits: ^AutoTargetBerserkable
 	AutoTarget:
 	AutoTargetPriority@DEFAULT:
 		ValidTargets: Air, AirSmall
@@ -2338,6 +2349,7 @@
 		ValidTargets: Air, AirSmall, ICBM
 
 ^AutoTargetAll:
+	Inherits: ^AutoTargetBerserkable
 	AutoTarget:
 		AttackAnythingCondition: stance-attackanything
 	AutoTargetPriority@DEFAULT:

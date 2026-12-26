@@ -3708,6 +3708,7 @@ BRUT.Mutating:
 	-AutoTarget:
 	-AutoTargetPriority@DEFAULT:
 	-AutoTargetPriority@ATTACKANYTHING:
+	-AutoTargetPriority@BERSERK:
 	-AttackMove:
 	-Buildable:
 	-Selectable:

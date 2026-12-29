@@ -255,6 +255,7 @@ InitNod = function()
 	SetupUnitDefenders(Nod)
 
 	Trigger.AfterDelay(DateTime.Minutes(2), function()
+		local nodGroundAttackers = Nod.GetGroundAttackers()
 		Utils.Do(nodGroundAttackers, function(a)
 			AssaultPlayerBaseOrHunt(a)
 		end)

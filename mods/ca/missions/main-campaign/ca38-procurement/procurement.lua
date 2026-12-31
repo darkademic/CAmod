@@ -284,13 +284,13 @@ InitCommsCenterObjective = function()
 		Trigger.OnCapture(c, function(self, captor, oldOwner, newOwner)
 			if ObjectiveCaptureComms ~= nil and not USSR.IsObjectiveCompleted(ObjectiveCaptureComms) then
 				USSR.MarkCompletedObjective(ObjectiveCaptureComms)
-				if CommsObjectiveToken1 then
+				if CommsObjectiveToken1 and not CommsCenter1.IsDead then
 					CommsCenter1.RevokeCondition(CommsObjectiveToken1)
 				end
-				if CommsObjectiveToken2 then
+				if CommsObjectiveToken2 and not CommsCenter2.IsDead then
 					CommsCenter2.RevokeCondition(CommsObjectiveToken2)
 				end
-				if AdvCommsToken then
+				if AdvCommsToken and not AdvancedComms.IsDead then
 					AdvancedComms.RevokeCondition(AdvCommsToken)
 				end
 			end

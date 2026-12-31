@@ -110,6 +110,7 @@ GNRL:
 	-AutoTarget:
 	-AutoTargetPriority@DEFAULT:
 	-AutoTargetPriority@ATTACKANYTHING:
+	-AutoTargetPriority@BERSERK:
 
 FCOM:
 	Health:

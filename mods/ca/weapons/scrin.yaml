@@ -1950,7 +1950,6 @@ LeecherBeam:
 	Burst: 9
 	BurstDelays: 5
 	Projectile: EnergyBolt
-		Inaccuracy: 128
 		Width: 32
 		Color: ff444490
 		SecondaryBeam: true
